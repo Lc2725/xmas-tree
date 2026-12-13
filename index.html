@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#04060f">
+<title>Merry Christmas</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;background:#04060f;overflow:hidden;
+    font-family:"Noto Sans SC",-apple-system,"PingFang SC",sans-serif}
+  body{display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(ellipse 130% 70% at 50% 0%,#113150 0%,#071026 45%,#04060f 100%)}
+  .wrap{position:relative;width:100vw;height:100vh;max-height:100vh;
+    display:flex;align-items:center;justify-content:center}
+  video{width:100%;height:100%;object-fit:contain;display:block}
+  .tip{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    flex-direction:column;gap:16px;color:#9fc4e8;font-size:14px;letter-spacing:.22em;
+    background:#04060f;transition:opacity .8s ease}
+  .tip.hide{opacity:0;pointer-events:none}
+  .bar{width:150px;height:2px;background:rgba(120,180,255,.15);overflow:hidden;border-radius:2px}
+  .bar i{display:block;height:100%;width:36%;
+    background:linear-gradient(90deg,transparent,#79c7ff,transparent);
+    animation:sweep 1.2s linear infinite}
+  @keyframes sweep{from{transform:translateX(-110%)}to{transform:translateX(400%)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <video id="v" src="xmas.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
+  <div class="tip" id="tip"><div>点亮中</div><div class="bar"><i></i></div></div>
+</div>
+<script>
+  var v=document.getElementById('v'), tip=document.getElementById('tip');
+  function hide(){tip.classList.add('hide');setTimeout(function(){if(tip.parentNode)tip.parentNode.removeChild(tip)},900);}
+  if(v.readyState>=2){hide();}else{
+    v.addEventListener('loadeddata',hide);
+    v.addEventListener('canplay',hide);
+    v.addEventListener('error',hide);
+    setTimeout(hide,6000);
+  }
+  var p=v.play(); if(p&&p.catch){p.catch(function(){});}
+  document.addEventListener('click',function(){v.play();});
+</script>
+</body>
+</html>
